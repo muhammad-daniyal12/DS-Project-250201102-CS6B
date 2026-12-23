@@ -79,6 +79,11 @@ private:
         else
             return node;
 
+        // A leaf may have been deleted by the recursive call.
+        // Stop here before accessing its height or child pointers.
+        if (!node)
+            return nullptr;
+
         updateHeight(node);
 
         int balance = getBalance(node);
@@ -200,6 +205,12 @@ private:
         delete node;
     }
 
+    int countNodes(Node* node) {
+        if (!node)
+            return 0;
+        return 1 + countNodes(node->left) + countNodes(node->right);
+    }
+
 public:
     ~AVLTree() {
         clear(root);
@@ -255,6 +266,10 @@ public:
 
     int getRotationCount() {
         return rotationCount;
+    }
+
+    int getSize() {
+        return countNodes(root);
     }
 };
 
