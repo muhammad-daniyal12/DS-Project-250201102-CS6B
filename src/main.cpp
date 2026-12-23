@@ -1,12 +1,12 @@
 
 #include <iostream>
 #include "NetworkEvent.h"
-#include "AVLTree.h"
+#include "MaxHeap.h"
 
 using namespace std;
 
 int main() {
-    AVLTree tree;
+    MaxHeap heap;
 
     NetworkEvent e1 = {1, "192.168.1.10", "192.168.1.20",
         101, 500, 25.5, 120.5, 2, 8, "2026-12-23"};
@@ -17,31 +17,32 @@ int main() {
     NetworkEvent e3 = {3, "192.168.1.12", "192.168.1.22",
         103, 800, 40.5, 160.5, 1, 7, "2026-12-23"};
 
-    tree.insert(e1);
-    tree.insert(e2);
-    tree.insert(e3);
+    heap.insert(e1);
+    heap.insert(e2);
+    heap.insert(e3);
 
     NetworkEvent result;
 
     cout << "Search event 2: "
-         << tree.search(2, result) << endl;
+         << heap.search(2, result) << endl;
 
-    tree.getHighestPriority(result);
+    heap.getHighestPriority(result);
     cout << "Highest priority event: "
          << result.eventID << endl;
 
-    tree.updateSeverity(1, 10);
-    tree.getHighestPriority(result);
+    heap.updateSeverity(1, 10);
+    heap.getHighestPriority(result);
     cout << "After update, highest event: "
          << result.eventID << endl;
 
-    tree.remove(2);
+    heap.getTopK(2);
 
-    cout << "Search deleted event 2: "
-         << tree.search(2, result) << endl;
+    heap.remove(2);
+    cout << "Events after deletion: "
+         << heap.getSize() << endl;
 
-    cout << "Total rotations: "
-         << tree.getRotationCount() << endl;
+    cout << "Comparisons: " << heap.getComparisons() << endl;
+    cout << "Swaps: " << heap.getSwaps() << endl;
 
     return 0;
 }
