@@ -43,6 +43,13 @@ public:
         events[size++] = event;
         return true;
     }
+    bool insertUnique(NetworkEvent event) {
+    if (size == capacity)
+        resize();
+
+    events[size++] = event;
+    return true;
+    }
 
     int search(int id) {
         for (int i = 0; i < size; i++) {

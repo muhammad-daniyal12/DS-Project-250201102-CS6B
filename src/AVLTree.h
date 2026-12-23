@@ -212,7 +212,10 @@ public:
         root = insertNode(root, event);
         return true;
     }
-
+    bool insertUnique(NetworkEvent event) {
+        root = insertNode(root, event);
+    return true;
+    }
     bool search(int id, NetworkEvent& result) {
         Node* node = findNode(root, id);
 

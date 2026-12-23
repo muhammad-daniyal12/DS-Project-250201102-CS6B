@@ -109,7 +109,16 @@ public:
 
         return true;
     }
+    bool insertUnique(NetworkEvent event) {
+    if (size == capacity)
+        resize();
 
+    heap[size] = event;
+    siftUp(size);
+    size++;
+
+    return true;
+    }
     bool search(int id, NetworkEvent& result) {
         int index = findIndex(id);
 
