@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NetSentinel - Data Structures Project Report</title>
+<style>
+@page { size: A4; margin: 17mm; }
+* { box-sizing: border-box; }
+body {
+    font-family: "Times New Roman", serif;
+    color: #111;
+    font-size: 11pt;
+    line-height: 1.35;
+}
+h1 { text-align: center; font-size: 25pt; margin-top: 55px; }
+h2 { font-size: 16pt; border-bottom: 1px solid #333; padding-bottom: 4px; }
+h3 { font-size: 12pt; margin-bottom: 5px; }
+p { text-align: justify; }
+.center { text-align: center; }
+.page { page-break-after: always; }
+.page:last-child { page-break-after: auto; }
+table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+th, td { border: 1px solid #555; padding: 6px; text-align: center; }
+th { background: #e8e8e8; }
+img { display: block; max-width: 90%; height: auto; margin: 8px auto 18px; }
+a { color: #111; overflow-wrap: anywhere; }
+.small { font-size: 9pt; }
+</style>
+</head>
+<body>
+
+<div class="page">
+<h1>NETSENTINEL</h1>
+<p class="center"><b>Large-Scale Network Congestion Hotspot Detection and Infrastructure Failure Analytics Engine</b></p>
+<br><br>
+<p class="center"><b>DATA STRUCTURES SEMESTER PROJECT</b></p>
+<br><br>
+<p><b>Student:</b> Muhammad Daniyal</p>
+<p><b>Registration Number:</b> 250201102</p>
+<p><b>Section:</b> CS6B</p>
+<p><b>Program:</b> BS Computer Science</p>
+<p><b>Institute:</b> Institute of Space Technology, Islamabad</p>
+
+<h2>1. Problem Formulation</h2>
+<p>Large networks generate events involving traffic volume, latency, packet counts, and infrastructure failures. Efficiently identifying important events requires suitable data structures.</p>
+<p>NetSentinel is a C++ analytics engine that compares three manually implemented data structures:</p>
+<ol>
+<li>Unsorted Dynamic Array</li>
+<li>AVL Tree, indexed by event ID</li>
+<li>Binary Max Heap, ordered by severity</li>
+</ol>
+<p>The system supports insertion, searching, severity updates, deletion, and highest-priority event retrieval. The objective is to evaluate their performance using identical synthetic network-event datasets.</p>
+<p><b>GitHub Repository:</b><br>
+<a href="https://github.com/muhammad-daniyal12/DS-Project-250201102-CS6B">https://github.com/muhammad-daniyal12/DS-Project-250201102-CS6B</a></p>
+
+<h2>2. Theoretical Complexity Analysis</h2>
+<table>
+<tr><th>Operation</th><th>Dynamic Array</th><th>AVL Tree</th><th>Max Heap</th></tr>
+<tr><td>Insertion</td><td>O(n)*</td><td>O(log n)</td><td>O(log n)</td></tr>
+<tr><td>Search by ID</td><td>O(n)</td><td>O(log n)</td><td>O(n)</td></tr>
+<tr><td>Update by ID</td><td>O(n)</td><td>O(log n)</td><td>O(n)</td></tr>
+<tr><td>Delete by ID</td><td>O(n)</td><td>O(log n)</td><td>O(n)</td></tr>
+<tr><td>Highest Priority</td><td>O(n)</td><td>O(n)</td><td>O(1)</td></tr>
+<tr><td>Space</td><td>O(n)</td><td>O(n)</td><td>O(n)</td></tr>
+</table>
+<p class="small">*Dynamic Array insertion using insertUnique with known-unique IDs is amortized O(1). Regular duplicate-checking insertion is O(n). Heap operations by arbitrary ID require linear search before heap repair.</p>
+</div>
+
+<div class="page">
+<h2>3. System Architecture and Implementation Details</h2>
+<p>The project is implemented in C++ using manually implemented data structures.</p>
+
+<h3>Dynamic Array</h3>
+<p>Stores events in contiguous dynamically allocated memory. It supports resizing, searching, updates, deletion by shifting elements, and priority retrieval through a linear scan.</p>
+
+<h3>AVL Tree</h3>
+<p>Maintains events ordered by event ID. Height balancing through rotations keeps insertion, search, update, and deletion logarithmic. Highest-priority retrieval requires traversal.</p>
+
+<h3>Max Heap</h3>
+<p>Maintains the highest-severity event at the root. Insertion and heap repair use sift-up and sift-down operations. Arbitrary ID lookup remains linear.</p>
+
+<h3>Dataset</h3>
+<p>The project uses 100,000 reproducible synthetic network events. Each record contains event ID, source and destination IP addresses, node ID, packet count, traffic volume, latency, failure count, severity, and timestamp.</p>
+
+<h3>Validation and Testing</h3>
+<ul>
+<li>Dataset records: 100,000</li>
+<li>Unique event IDs: 100,000</li>
+<li>Invalid records: 0</li>
+<li>Correctness tests passed: 45</li>
+<li>Correctness tests failed: 0</li>
+</ul>
+<p>The dataset validator reported VALIDATION PASSED, and the test suite reported ALL TESTS PASSED.</p>
+
+<h3>Project Components</h3>
+<p>The project contains C++ source files, dataset generation and validation utilities, benchmark implementation, CSV results, five performance plots, and correctness tests.</p>
+
+<h2>4. Experimental Setup and Empirical Benchmarks</h2>
+<p>Benchmarks were executed on Windows using GCC with C++17 and optimization enabled (-O2). High-resolution Windows QueryPerformanceCounter timing was used.</p>
+<p>Dataset sizes were 10,000, 25,000, 50,000, and 100,000 events. Each benchmark configuration used five repetitions. Search, update, and deletion measured 1,000 operations; priority retrieval measured 100 operations. Results are stored in benchmarks/results.csv.</p>
+<p>The graphs compare execution times in microseconds. A logarithmic vertical scale is used to make differences across data structures and dataset sizes easier to inspect.</p>
+
+<h3>Insertion Time</h3>
+<img src="../benchmarks/plots/insertion_time.png" alt="Insertion benchmark graph">
+
+<h3>Search Time — 1,000 Operations</h3>
+<img src="../benchmarks/plots/search_time_1000_operations.png" alt="Search benchmark graph">
+</div>
+
+<div class="page">
+<h2>4. Experimental Setup and Empirical Benchmarks (Continued)</h2>
+
+<h3>Update Time — 1,000 Operations</h3>
+<img src="../benchmarks/plots/update_time_1000_operations.png" alt="Update benchmark graph">
+
+<h3>Deletion Time — 1,000 Operations</h3>
+<img src="../benchmarks/plots/deletion_time_1000_operations.png" alt="Deletion benchmark graph">
+
+<h3>Priority Retrieval Time — 100 Operations</h3>
+<img src="../benchmarks/plots/priority_retrieval_time_100_operations.png" alt="Priority retrieval benchmark graph">
+</div>
+
+<div class="page">
+<h2>5. Comparative Verdict and Trade-off Analysis</h2>
+
+<h3>Dynamic Array</h3>
+<p>Provides efficient insertion when IDs are already known to be unique. However, searching and deletion become expensive as the dataset grows. Deletion requires shifting subsequent elements.</p>
+
+<h3>AVL Tree</h3>
+<p>Provides consistently efficient ID-based searching, updating, and deletion because the tree remains balanced. Its main disadvantage is that highest-priority retrieval requires scanning the tree.</p>
+
+<h3>Max Heap</h3>
+<p>Provides efficient highest-priority retrieval because the maximum-severity event is available at the root in O(1). However, arbitrary event ID operations require linear searching.</p>
+
+<h3>Overall Comparison</h3>
+<p>The experimental results demonstrate these trade-offs. The AVL Tree is suitable for ID-based operations, while the Max Heap is best suited to priority retrieval. No single structure is optimal for every operation.</p>
+
+<h2>6. Conclusion and AI/Reference Declaration</h2>
+<p>NetSentinel demonstrates how data structure selection affects the performance of network-event analytics. The experiment compares three structures using identical datasets, correctness tests, measured execution times, and graphical results.</p>
+<p>The project successfully generated and validated 100,000 events, passed all 45 correctness tests, and completed benchmarks at four dataset sizes.</p>
+
+<h3>References</h3>
+<p>C++ language documentation, course materials on data structures, and algorithmic complexity concepts.</p>
+
+<h3>AI Declaration</h3>
+<p>AI assistance was used for learning support, debugging guidance, and documentation preparation. The project implementation, testing, benchmark execution, and evaluation were carried out as part of this academic project.</p>
+</div>
+
+</body>
+</html>
